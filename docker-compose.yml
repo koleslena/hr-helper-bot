@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  hr_bot:
+    build: .
+    container_name: hr_helper_bot
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      # Пробрасываем папку с базой данных, чтобы она не удалялась
+      - ./jobs_vector_db:/app/jobs_vector_db
+      # Пробрасываем CSV с вакансиями (если планируете его обновлять извне)
+      - ./data:/app/data
+      - ./chroma_cache:/root/.cache/chroma 
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+        
+      
